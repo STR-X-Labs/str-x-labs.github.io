@@ -1,0 +1,1224 @@
+{
+ "shape_xyz": [
+  176,
+  188,
+  214
+ ],
+ "order": "x fastest, then y, then z (bytes = vol[z][y][x])",
+ "spacing_m": 0.0008,
+ "origin_m": [
+  -0.0697886188685894,
+  -0.0746479657649994,
+  -0.08511975679397583
+ ],
+ "axes": "x = left(-)/right(+), y = inferior(-)/superior(+), z = posterior(-)/anterior(+) \u2014 see README check",
+ "structures": [
+  {
+   "id": 1,
+   "key": "precentral",
+   "side": "L",
+   "name": "Precentral gyrus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 2,
+   "key": "precentral",
+   "side": "R",
+   "name": "Precentral gyrus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 3,
+   "key": "sfg",
+   "side": "L",
+   "name": "Superior frontal gyrus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 4,
+   "key": "sfg",
+   "side": "R",
+   "name": "Superior frontal gyrus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 5,
+   "key": "mfg",
+   "side": "L",
+   "name": "Middle frontal gyrus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 6,
+   "key": "mfg",
+   "side": "R",
+   "name": "Middle frontal gyrus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 7,
+   "key": "ifg_tri",
+   "side": "L",
+   "name": "Inferior frontal gyrus, triangular part",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 8,
+   "key": "ifg_tri",
+   "side": "R",
+   "name": "Inferior frontal gyrus, triangular part",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 9,
+   "key": "ifg_oper",
+   "side": "L",
+   "name": "Inferior frontal gyrus, opercular part",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 10,
+   "key": "ifg_oper",
+   "side": "R",
+   "name": "Inferior frontal gyrus, opercular part",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 11,
+   "key": "orbital",
+   "side": "L",
+   "name": "Orbital gyri",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 12,
+   "key": "orbital",
+   "side": "R",
+   "name": "Orbital gyri",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 13,
+   "key": "rectus",
+   "side": "L",
+   "name": "Gyrus rectus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 14,
+   "key": "rectus",
+   "side": "R",
+   "name": "Gyrus rectus",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 15,
+   "key": "frontal_pole",
+   "side": "L",
+   "name": "Frontal pole",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 16,
+   "key": "frontal_pole",
+   "side": "R",
+   "name": "Frontal pole",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 17,
+   "key": "paracentral",
+   "side": "L",
+   "name": "Paracentral lobule",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 18,
+   "key": "paracentral",
+   "side": "R",
+   "name": "Paracentral lobule",
+   "group": "frontal",
+   "colour": "#5b8def"
+  },
+  {
+   "id": 19,
+   "key": "postcentral",
+   "side": "L",
+   "name": "Postcentral gyrus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 20,
+   "key": "postcentral",
+   "side": "R",
+   "name": "Postcentral gyrus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 21,
+   "key": "spl",
+   "side": "L",
+   "name": "Superior parietal lobule",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 22,
+   "key": "spl",
+   "side": "R",
+   "name": "Superior parietal lobule",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 23,
+   "key": "supramarginal",
+   "side": "L",
+   "name": "Supramarginal gyrus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 24,
+   "key": "supramarginal",
+   "side": "R",
+   "name": "Supramarginal gyrus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 25,
+   "key": "angular",
+   "side": "L",
+   "name": "Angular gyrus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 26,
+   "key": "angular",
+   "side": "R",
+   "name": "Angular gyrus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 27,
+   "key": "precuneus",
+   "side": "L",
+   "name": "Precuneus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 28,
+   "key": "precuneus",
+   "side": "R",
+   "name": "Precuneus",
+   "group": "parietal",
+   "colour": "#f2c14e"
+  },
+  {
+   "id": 29,
+   "key": "stg",
+   "side": "L",
+   "name": "Superior temporal gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 30,
+   "key": "stg",
+   "side": "R",
+   "name": "Superior temporal gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 31,
+   "key": "heschl",
+   "side": "L",
+   "name": "Heschl's gyrus (transverse temporal gyrus)",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 32,
+   "key": "heschl",
+   "side": "R",
+   "name": "Heschl's gyrus (transverse temporal gyrus)",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 33,
+   "key": "planum_temporale",
+   "side": "L",
+   "name": "Planum temporale",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 34,
+   "key": "planum_temporale",
+   "side": "R",
+   "name": "Planum temporale",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 35,
+   "key": "mtg",
+   "side": "L",
+   "name": "Middle temporal gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 36,
+   "key": "mtg",
+   "side": "R",
+   "name": "Middle temporal gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 37,
+   "key": "itg",
+   "side": "L",
+   "name": "Inferior temporal gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 38,
+   "key": "itg",
+   "side": "R",
+   "name": "Inferior temporal gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 39,
+   "key": "fusiform",
+   "side": "L",
+   "name": "Fusiform gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 40,
+   "key": "fusiform",
+   "side": "R",
+   "name": "Fusiform gyrus",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 41,
+   "key": "temporal_pole",
+   "side": "L",
+   "name": "Temporal pole",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 42,
+   "key": "temporal_pole",
+   "side": "R",
+   "name": "Temporal pole",
+   "group": "temporal",
+   "colour": "#5fc27a"
+  },
+  {
+   "id": 43,
+   "key": "cuneus",
+   "side": "L",
+   "name": "Cuneus",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 44,
+   "key": "cuneus",
+   "side": "R",
+   "name": "Cuneus",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 45,
+   "key": "lingual",
+   "side": "L",
+   "name": "Lingual gyrus",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 46,
+   "key": "lingual",
+   "side": "R",
+   "name": "Lingual gyrus",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 47,
+   "key": "occ_lat",
+   "side": "L",
+   "name": "Lateral occipital gyri",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 48,
+   "key": "occ_lat",
+   "side": "R",
+   "name": "Lateral occipital gyri",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 49,
+   "key": "occ_pole",
+   "side": "L",
+   "name": "Occipital pole",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 50,
+   "key": "occ_pole",
+   "side": "R",
+   "name": "Occipital pole",
+   "group": "occipital",
+   "colour": "#b07ce8"
+  },
+  {
+   "id": 51,
+   "key": "insula",
+   "side": "L",
+   "name": "Insula",
+   "group": "insula",
+   "colour": "#3cc6c0"
+  },
+  {
+   "id": 52,
+   "key": "insula",
+   "side": "R",
+   "name": "Insula",
+   "group": "insula",
+   "colour": "#3cc6c0"
+  },
+  {
+   "id": 53,
+   "key": "acc",
+   "side": "L",
+   "name": "Anterior cingulate gyrus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 54,
+   "key": "acc",
+   "side": "R",
+   "name": "Anterior cingulate gyrus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 55,
+   "key": "pcc",
+   "side": "L",
+   "name": "Posterior cingulate gyrus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 56,
+   "key": "pcc",
+   "side": "R",
+   "name": "Posterior cingulate gyrus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 57,
+   "key": "parahippocampal",
+   "side": "L",
+   "name": "Parahippocampal gyrus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 58,
+   "key": "parahippocampal",
+   "side": "R",
+   "name": "Parahippocampal gyrus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 59,
+   "key": "hippocampus",
+   "side": "L",
+   "name": "Hippocampus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 60,
+   "key": "hippocampus",
+   "side": "R",
+   "name": "Hippocampus",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 61,
+   "key": "amygdala",
+   "side": "L",
+   "name": "Amygdala",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 62,
+   "key": "amygdala",
+   "side": "R",
+   "name": "Amygdala",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 63,
+   "key": "fornix",
+   "side": "L",
+   "name": "Fornix",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 64,
+   "key": "fornix",
+   "side": "R",
+   "name": "Fornix",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 65,
+   "key": "septal",
+   "side": "L",
+   "name": "Septal nuclei",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 66,
+   "key": "septal",
+   "side": "R",
+   "name": "Septal nuclei",
+   "group": "limbic",
+   "colour": "#f08a4b"
+  },
+  {
+   "id": 67,
+   "key": "caudate",
+   "side": "L",
+   "name": "Caudate nucleus",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 68,
+   "key": "caudate",
+   "side": "R",
+   "name": "Caudate nucleus",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 69,
+   "key": "putamen",
+   "side": "L",
+   "name": "Putamen",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 70,
+   "key": "putamen",
+   "side": "R",
+   "name": "Putamen",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 71,
+   "key": "pallidus",
+   "side": "L",
+   "name": "Globus pallidus",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 72,
+   "key": "pallidus",
+   "side": "R",
+   "name": "Globus pallidus",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 73,
+   "key": "accumbens",
+   "side": "L",
+   "name": "Nucleus accumbens",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 74,
+   "key": "accumbens",
+   "side": "R",
+   "name": "Nucleus accumbens",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 75,
+   "key": "claustrum",
+   "side": "L",
+   "name": "Claustrum",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 76,
+   "key": "claustrum",
+   "side": "R",
+   "name": "Claustrum",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 77,
+   "key": "stn",
+   "side": "L",
+   "name": "Subthalamic nucleus",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 78,
+   "key": "stn",
+   "side": "R",
+   "name": "Subthalamic nucleus",
+   "group": "basal",
+   "colour": "#e0559a"
+  },
+  {
+   "id": 79,
+   "key": "thalamus",
+   "side": "L",
+   "name": "Thalamus",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 80,
+   "key": "thalamus",
+   "side": "R",
+   "name": "Thalamus",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 81,
+   "key": "hypothalamus",
+   "side": "L",
+   "name": "Hypothalamus",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 82,
+   "key": "hypothalamus",
+   "side": "R",
+   "name": "Hypothalamus",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 83,
+   "key": "epithalamus",
+   "side": "L",
+   "name": "Pineal gland and habenula",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 84,
+   "key": "epithalamus",
+   "side": "R",
+   "name": "Pineal gland and habenula",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 85,
+   "key": "zona_incerta",
+   "side": "L",
+   "name": "Zona incerta",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 86,
+   "key": "zona_incerta",
+   "side": "R",
+   "name": "Zona incerta",
+   "group": "dien",
+   "colour": "#e5534b"
+  },
+  {
+   "id": 87,
+   "key": "tectum",
+   "side": "L",
+   "name": "Superior colliculus",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 88,
+   "key": "tectum",
+   "side": "R",
+   "name": "Superior colliculus",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 89,
+   "key": "inf_coll",
+   "side": "L",
+   "name": "Inferior colliculus",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 90,
+   "key": "inf_coll",
+   "side": "R",
+   "name": "Inferior colliculus",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 91,
+   "key": "mb_teg",
+   "side": "L",
+   "name": "Midbrain tegmentum",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 92,
+   "key": "mb_teg",
+   "side": "R",
+   "name": "Midbrain tegmentum",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 93,
+   "key": "red",
+   "side": "L",
+   "name": "Red nucleus",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 94,
+   "key": "red",
+   "side": "R",
+   "name": "Red nucleus",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 95,
+   "key": "nigra",
+   "side": "L",
+   "name": "Substantia nigra",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 96,
+   "key": "nigra",
+   "side": "R",
+   "name": "Substantia nigra",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 97,
+   "key": "peduncle",
+   "side": "L",
+   "name": "Cerebral peduncle",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 98,
+   "key": "peduncle",
+   "side": "R",
+   "name": "Cerebral peduncle",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 99,
+   "key": "pons",
+   "side": "L",
+   "name": "Pons",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 100,
+   "key": "pons",
+   "side": "R",
+   "name": "Pons",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 101,
+   "key": "medulla",
+   "side": "L",
+   "name": "Medulla oblongata",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 102,
+   "key": "medulla",
+   "side": "R",
+   "name": "Medulla oblongata",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 103,
+   "key": "pyramid",
+   "side": "L",
+   "name": "Medullary pyramid",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 104,
+   "key": "pyramid",
+   "side": "R",
+   "name": "Medullary pyramid",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 105,
+   "key": "olive",
+   "side": "L",
+   "name": "Inferior olive",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 106,
+   "key": "olive",
+   "side": "R",
+   "name": "Inferior olive",
+   "group": "stem",
+   "colour": "#c9a27e"
+  },
+  {
+   "id": 107,
+   "key": "vermis",
+   "side": "L",
+   "name": "Cerebellar vermis",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 108,
+   "key": "vermis",
+   "side": "R",
+   "name": "Cerebellar vermis",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 109,
+   "key": "cb_hemi",
+   "side": "L",
+   "name": "Cerebellar hemisphere",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 110,
+   "key": "cb_hemi",
+   "side": "R",
+   "name": "Cerebellar hemisphere",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 111,
+   "key": "cb_nuclei",
+   "side": "L",
+   "name": "Deep cerebellar nuclei",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 112,
+   "key": "cb_nuclei",
+   "side": "R",
+   "name": "Deep cerebellar nuclei",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 113,
+   "key": "scp",
+   "side": "L",
+   "name": "Superior cerebellar peduncle",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 114,
+   "key": "scp",
+   "side": "R",
+   "name": "Superior cerebellar peduncle",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 115,
+   "key": "mcp",
+   "side": "L",
+   "name": "Middle cerebellar peduncle",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 116,
+   "key": "mcp",
+   "side": "R",
+   "name": "Middle cerebellar peduncle",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 117,
+   "key": "icp",
+   "side": "L",
+   "name": "Inferior cerebellar peduncle",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 118,
+   "key": "icp",
+   "side": "R",
+   "name": "Inferior cerebellar peduncle",
+   "group": "cereb",
+   "colour": "#f4a3c4"
+  },
+  {
+   "id": 119,
+   "key": "lat_vent",
+   "side": "L",
+   "name": "Lateral ventricle",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 120,
+   "key": "lat_vent",
+   "side": "R",
+   "name": "Lateral ventricle",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 121,
+   "key": "third_vent",
+   "side": "L",
+   "name": "Third ventricle",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 122,
+   "key": "third_vent",
+   "side": "R",
+   "name": "Third ventricle",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 123,
+   "key": "aqueduct",
+   "side": "L",
+   "name": "Cerebral aqueduct",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 124,
+   "key": "aqueduct",
+   "side": "R",
+   "name": "Cerebral aqueduct",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 125,
+   "key": "fourth_vent",
+   "side": "L",
+   "name": "Fourth ventricle",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 126,
+   "key": "fourth_vent",
+   "side": "R",
+   "name": "Fourth ventricle",
+   "group": "vent",
+   "colour": "#22d3ee"
+  },
+  {
+   "id": 127,
+   "key": "cc",
+   "side": "L",
+   "name": "Corpus callosum",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 128,
+   "key": "cc",
+   "side": "R",
+   "name": "Corpus callosum",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 129,
+   "key": "ac",
+   "side": "L",
+   "name": "Anterior commissure",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 130,
+   "key": "ac",
+   "side": "R",
+   "name": "Anterior commissure",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 131,
+   "key": "optic",
+   "side": "L",
+   "name": "Optic tract and chiasm",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 132,
+   "key": "optic",
+   "side": "R",
+   "name": "Optic tract and chiasm",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 133,
+   "key": "optic_rad",
+   "side": "L",
+   "name": "Optic radiation",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 134,
+   "key": "optic_rad",
+   "side": "R",
+   "name": "Optic radiation",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 135,
+   "key": "wm_fore",
+   "side": "L",
+   "name": "Cerebral white matter",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 136,
+   "key": "wm_fore",
+   "side": "R",
+   "name": "Cerebral white matter",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 137,
+   "key": "wm_hind",
+   "side": "L",
+   "name": "Hindbrain white matter",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 138,
+   "key": "wm_hind",
+   "side": "R",
+   "name": "Hindbrain white matter",
+   "group": "wm",
+   "colour": "#e9e4d8"
+  },
+  {
+   "id": 139,
+   "key": "olf_bulb",
+   "side": "L",
+   "name": "Olfactory bulb and tract",
+   "group": "olf",
+   "colour": "#9bbf85"
+  },
+  {
+   "id": 140,
+   "key": "olf_bulb",
+   "side": "R",
+   "name": "Olfactory bulb and tract",
+   "group": "olf",
+   "colour": "#9bbf85"
+  },
+  {
+   "id": 141,
+   "key": "piriform",
+   "side": "L",
+   "name": "Piriform (olfactory) cortex",
+   "group": "olf",
+   "colour": "#9bbf85"
+  },
+  {
+   "id": 142,
+   "key": "piriform",
+   "side": "R",
+   "name": "Piriform (olfactory) cortex",
+   "group": "olf",
+   "colour": "#9bbf85"
+  },
+  {
+   "id": 143,
+   "key": "basal_forebrain",
+   "side": "L",
+   "name": "Basal forebrain",
+   "group": "olf",
+   "colour": "#9bbf85"
+  },
+  {
+   "id": 144,
+   "key": "basal_forebrain",
+   "side": "R",
+   "name": "Basal forebrain",
+   "group": "olf",
+   "colour": "#9bbf85"
+  }
+ ],
+ "groups": {
+  "frontal": {
+   "name": "Frontal lobe",
+   "colour": "#5b8def"
+  },
+  "parietal": {
+   "name": "Parietal lobe",
+   "colour": "#f2c14e"
+  },
+  "temporal": {
+   "name": "Temporal lobe",
+   "colour": "#5fc27a"
+  },
+  "occipital": {
+   "name": "Occipital lobe",
+   "colour": "#b07ce8"
+  },
+  "insula": {
+   "name": "Insula",
+   "colour": "#3cc6c0"
+  },
+  "limbic": {
+   "name": "Limbic system",
+   "colour": "#f08a4b"
+  },
+  "basal": {
+   "name": "Basal ganglia",
+   "colour": "#e0559a"
+  },
+  "dien": {
+   "name": "Diencephalon",
+   "colour": "#e5534b"
+  },
+  "stem": {
+   "name": "Brainstem",
+   "colour": "#c9a27e"
+  },
+  "cereb": {
+   "name": "Cerebellum",
+   "colour": "#f4a3c4"
+  },
+  "vent": {
+   "name": "Ventricles",
+   "colour": "#22d3ee"
+  },
+  "wm": {
+   "name": "White matter",
+   "colour": "#e9e4d8"
+  },
+  "olf": {
+   "name": "Olfactory & basal forebrain",
+   "colour": "#9bbf85"
+  }
+ },
+ "source": "HuBMAP Human Reference Atlas, Allen_M_Brain v1.2 (CC BY 4.0); Allen Human Reference Atlas - 3D (Ding et al., 2016)"
+}

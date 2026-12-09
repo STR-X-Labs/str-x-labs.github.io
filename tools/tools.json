@@ -11,8 +11,28 @@
   },
   "tools": [
     {
+      "name": "Mayo Clinic–MML–STR-X BrainBee WebApp experiment",
+      "tags": [
+        "web",
+        "neuro",
+        "data"
+      ],
+      "license": "Free for education; model CC BY 4.0",
+      "kind": "strx",
+      "featured": true,
+      "platform": "Phone or desktop browser; AR on Android and iPhone",
+      "what": "STR-X's own v0.1 study app for high school Brain Bee students: a labelled 3D brain, matching slices and Brain Bee-style quizzes, built on the Human Reference Atlas brain published on NIH 3D.",
+      "teach": "Brain Bee practice: name pinned structures in 3D, identify structures on slices, and view a life-size brain in AR.",
+      "app": "brainbee/",
+      "appLabel": "Open the app"
+    },
+    {
       "name": "NiiVue",
-      "tags": ["web", "viewer", "neuro"],
+      "tags": [
+        "web",
+        "viewer",
+        "neuro"
+      ],
       "license": "BSD-2-Clause",
       "kind": "oss",
       "platform": "Browser (WebGL 2 / WebGPU), desktop and mobile",
@@ -24,7 +44,10 @@
     },
     {
       "name": "OHIF Viewer",
-      "tags": ["web", "viewer"],
+      "tags": [
+        "web",
+        "viewer"
+      ],
       "license": "MIT",
       "kind": "oss",
       "platform": "Browser (zero-footprint DICOM)",
@@ -36,7 +59,10 @@
     },
     {
       "name": "Kitware Glance",
-      "tags": ["web", "viewer"],
+      "tags": [
+        "web",
+        "viewer"
+      ],
       "license": "BSD-3-Clause",
       "kind": "oss",
       "platform": "Browser (vtk.js)",
@@ -49,7 +75,11 @@
     },
     {
       "name": "BrainBrowser",
-      "tags": ["web", "viewer", "neuro"],
+      "tags": [
+        "web",
+        "viewer",
+        "neuro"
+      ],
       "license": "AGPL-3.0",
       "kind": "oss",
       "platform": "Browser (WebGL)",
@@ -61,7 +91,10 @@
     },
     {
       "name": "Papaya",
-      "tags": ["web", "viewer"],
+      "tags": [
+        "web",
+        "viewer"
+      ],
       "license": "BSD-style, not for clinical use",
       "kind": "oss",
       "platform": "Browser (JavaScript)",
@@ -74,7 +107,11 @@
     },
     {
       "name": "EBRAINS Interactive Atlas Viewer (siibra-explorer)",
-      "tags": ["web", "data", "neuro"],
+      "tags": [
+        "web",
+        "data",
+        "neuro"
+      ],
       "license": "Apache-2.0",
       "kind": "oss",
       "platform": "Browser",
@@ -86,7 +123,10 @@
     },
     {
       "name": "Open Anatomy Browser",
-      "tags": ["web", "data"],
+      "tags": [
+        "web",
+        "data"
+      ],
       "license": "Open source (per Halle et al. 2017); see repo",
       "kind": "oss",
       "platform": "Browser (desktop Chrome, Firefox, Safari)",
@@ -99,7 +139,10 @@
     },
     {
       "name": "TotalSegmentator",
-      "tags": ["web", "ai"],
+      "tags": [
+        "web",
+        "ai"
+      ],
       "license": "Apache-2.0 (code); some models non-commercial",
       "kind": "oss",
       "platform": "Browser demo, Python, 3D Slicer extension",
@@ -113,7 +156,10 @@
     },
     {
       "name": "OpenCap",
-      "tags": ["web", "sim"],
+      "tags": [
+        "web",
+        "sim"
+      ],
       "license": "Apache-2.0",
       "kind": "oss",
       "platform": "Web app with smartphone video capture",
@@ -126,7 +172,11 @@
     },
     {
       "name": "Neurosynth",
-      "tags": ["web", "data", "neuro"],
+      "tags": [
+        "web",
+        "data",
+        "neuro"
+      ],
       "license": "MIT",
       "kind": "oss",
       "platform": "Browser",
@@ -138,7 +188,10 @@
     },
     {
       "name": "BodyParts3D / Anatomography",
-      "tags": ["web", "data"],
+      "tags": [
+        "web",
+        "data"
+      ],
       "license": "Free (DBCLS); check site terms",
       "kind": "data",
       "platform": "Browser",
@@ -149,7 +202,10 @@
     },
     {
       "name": "NIH 3D",
-      "tags": ["web", "data"],
+      "tags": [
+        "web",
+        "data"
+      ],
       "license": "Per model (see each entry)",
       "kind": "data",
       "platform": "Browser, 3D-print files, WebXR viewer (beta)",
@@ -160,7 +216,11 @@
     },
     {
       "name": "3D Slicer",
-      "tags": ["viewer", "vascular", "ai"],
+      "tags": [
+        "viewer",
+        "vascular",
+        "ai"
+      ],
       "license": "BSD-style (Slicer License)",
       "kind": "oss",
       "platform": "Windows, macOS, Linux",
@@ -171,7 +231,10 @@
     },
     {
       "name": "ITK-SNAP",
-      "tags": ["viewer", "ai"],
+      "tags": [
+        "viewer",
+        "ai"
+      ],
       "license": "GPL-3.0",
       "kind": "oss",
       "platform": "Windows, macOS, Linux",
@@ -182,7 +245,10 @@
     },
     {
       "name": "MRIcroGL",
-      "tags": ["viewer", "neuro"],
+      "tags": [
+        "viewer",
+        "neuro"
+      ],
       "license": "BSD-style (bundled parts vary)",
       "kind": "oss",
       "platform": "Windows, macOS, Linux",
@@ -192,7 +258,9 @@
     },
     {
       "name": "InVesalius",
-      "tags": ["viewer"],
+      "tags": [
+        "viewer"
+      ],
       "license": "GPL-2.0",
       "kind": "oss",
       "platform": "Windows, macOS, Linux; English, Portuguese, Spanish",
@@ -203,7 +271,9 @@
     },
     {
       "name": "Horos",
-      "tags": ["viewer"],
+      "tags": [
+        "viewer"
+      ],
       "license": "LGPL-3.0",
       "kind": "oss",
       "platform": "macOS",
@@ -214,7 +284,9 @@
     },
     {
       "name": "Weasis",
-      "tags": ["viewer"],
+      "tags": [
+        "viewer"
+      ],
       "license": "EPL-2.0 / Apache-2.0",
       "kind": "oss",
       "platform": "Windows, macOS, Linux",
@@ -225,7 +297,10 @@
     },
     {
       "name": "Z-Anatomy",
-      "tags": ["viewer", "data"],
+      "tags": [
+        "viewer",
+        "data"
+      ],
       "license": "Models CC BY-SA",
       "kind": "data",
       "platform": "App and Blender-based atlas",
@@ -235,7 +310,10 @@
     },
     {
       "name": "Connectome Workbench",
-      "tags": ["viewer", "neuro"],
+      "tags": [
+        "viewer",
+        "neuro"
+      ],
       "license": "GPL-2.0",
       "kind": "oss",
       "platform": "Windows, macOS, Linux",
@@ -246,7 +324,9 @@
     },
     {
       "name": "FreeSurfer",
-      "tags": ["neuro"],
+      "tags": [
+        "neuro"
+      ],
       "license": "FreeSurfer Software License (free; not OSI)",
       "kind": "free",
       "platform": "macOS, Linux",
@@ -257,7 +337,9 @@
     },
     {
       "name": "MONAI",
-      "tags": ["ai"],
+      "tags": [
+        "ai"
+      ],
       "license": "Apache-2.0",
       "kind": "oss",
       "platform": "Python (PyTorch)",
@@ -268,7 +350,9 @@
     },
     {
       "name": "nnU-Net",
-      "tags": ["ai"],
+      "tags": [
+        "ai"
+      ],
       "license": "Apache-2.0",
       "kind": "oss",
       "platform": "Python (PyTorch)",
@@ -279,7 +363,10 @@
     },
     {
       "name": "brainrender + BrainGlobe Atlas API",
-      "tags": ["neuro", "data"],
+      "tags": [
+        "neuro",
+        "data"
+      ],
       "license": "BSD-3-Clause",
       "kind": "oss",
       "platform": "Python (vedo / VTK), Jupyter",
@@ -290,7 +377,9 @@
     },
     {
       "name": "DIPY",
-      "tags": ["neuro"],
+      "tags": [
+        "neuro"
+      ],
       "license": "BSD-3-Clause",
       "kind": "oss",
       "platform": "Python",
@@ -301,7 +390,9 @@
     },
     {
       "name": "FURY",
-      "tags": ["neuro"],
+      "tags": [
+        "neuro"
+      ],
       "license": "BSD-3-Clause",
       "kind": "oss",
       "platform": "Python",
@@ -312,7 +403,9 @@
     },
     {
       "name": "MRtrix3",
-      "tags": ["neuro"],
+      "tags": [
+        "neuro"
+      ],
       "license": "MPL-2.0",
       "kind": "oss",
       "platform": "macOS, Linux, Windows (MSYS2)",
@@ -323,7 +416,9 @@
     },
     {
       "name": "VMTK",
-      "tags": ["vascular"],
+      "tags": [
+        "vascular"
+      ],
       "license": "BSD",
       "kind": "oss",
       "platform": "Python, 3D Slicer (SlicerVMTK)",
@@ -334,7 +429,10 @@
     },
     {
       "name": "SimVascular",
-      "tags": ["vascular", "sim"],
+      "tags": [
+        "vascular",
+        "sim"
+      ],
       "license": "MIT-style (Stanford / UC)",
       "kind": "oss",
       "platform": "Windows, macOS, Linux",
@@ -345,7 +443,11 @@
     },
     {
       "name": "TopCoW dataset (Circle of Willis)",
-      "tags": ["vascular", "data", "ai"],
+      "tags": [
+        "vascular",
+        "data",
+        "ai"
+      ],
       "license": "See Zenodo record",
       "kind": "data",
       "platform": "Download (Zenodo)",
@@ -357,7 +459,11 @@
     },
     {
       "name": "TopBrain 2025 dataset",
-      "tags": ["vascular", "data", "ai"],
+      "tags": [
+        "vascular",
+        "data",
+        "ai"
+      ],
       "license": "Open use with attribution; commercial use needs permission",
       "kind": "data",
       "platform": "Download (Zenodo)",
@@ -368,7 +474,11 @@
     },
     {
       "name": "Vascular Model Repository",
-      "tags": ["vascular", "data", "sim"],
+      "tags": [
+        "vascular",
+        "data",
+        "sim"
+      ],
       "license": "Open; check dataset terms",
       "kind": "data",
       "platform": "Download",
@@ -379,7 +489,9 @@
     },
     {
       "name": "MuJoCo",
-      "tags": ["sim"],
+      "tags": [
+        "sim"
+      ],
       "license": "Apache-2.0",
       "kind": "oss",
       "platform": "C, Python",
@@ -390,7 +502,9 @@
     },
     {
       "name": "MyoSuite",
-      "tags": ["sim"],
+      "tags": [
+        "sim"
+      ],
       "license": "Apache-2.0",
       "kind": "oss",
       "platform": "Python (MuJoCo)",
@@ -400,7 +514,9 @@
     },
     {
       "name": "OpenSim",
-      "tags": ["sim"],
+      "tags": [
+        "sim"
+      ],
       "license": "Apache-2.0",
       "kind": "oss",
       "platform": "Windows, macOS, Linux; Python, MATLAB",
