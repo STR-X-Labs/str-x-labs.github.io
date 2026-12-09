@@ -70,5 +70,6 @@
  "wm_hind": "White-matter tracts of the brainstem and cerebellum.",
  "olf_bulb": "Smell (cranial nerve I). The only sense whose signals reach the cortex without relaying through the thalamus first.",
  "piriform": "Primary olfactory cortex, where smells are identified.",
- "basal_forebrain": "Makes acetylcholine for attention and memory (nucleus basalis); affected early in Alzheimer's disease."
+ "basal_forebrain": "Makes acetylcholine for attention and memory (nucleus basalis); affected early in Alzheimer's disease.",
+ "unlabelled": "In the source atlas, this part's name does not match where it sits in the brain, so it is left unnamed in this version until it is checked."
 }

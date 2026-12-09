@@ -8,7 +8,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const $ = (id) => document.getElementById(id);
 const CORTEX = new Set(['frontal', 'parietal', 'temporal', 'occipital', 'insula']);
 const DEEP_KEYS = new Set(['nigra', 'red', 'mb_teg', 'cb_nuclei', 'inf_coll', 'tectum', 'stn', 'zona_incerta', 'claustrum', 'olive']);
-const QUIZ_SKIP = new Set(['wm_fore', 'wm_hind', 'zona_incerta', 'piriform', 'septal', 'basal_forebrain']);
+const QUIZ_SKIP = new Set(['unlabelled', 'wm_fore', 'wm_hind', 'zona_incerta', 'piriform', 'septal', 'basal_forebrain']);
 
 let H, FACTS, VOL, X = 0, Y = 0, Z = 0;
 const S = new Map();        // id -> structure
@@ -83,9 +83,9 @@ function loop() {
 function setView(v, target = new THREE.Vector3()) {
   const d = 0.36;
   const p = {
-    lateral: hemi === 'R' ? [d, 0.03, 0.02] : [-d, 0.03, 0.02],
+    lateral: hemi === 'R' ? [-d, 0.03, 0.02] : [d, 0.03, 0.02], // patient left is +x
     top: [0, d, -0.03], front: [0, 0.03, d], bottom: [0, -d, 0.03],
-    medial: hemi === 'R' ? [-d, 0.02, 0.02] : [d, 0.02, 0.02],
+    medial: hemi === 'R' ? [d, 0.02, 0.02] : [-d, 0.02, 0.02],
   }[v];
   if (v === 'medial' && hemi === 'both') setHemi('L');
   controls.target.copy(target);
@@ -101,8 +101,8 @@ function visibleFor(s) {
 }
 function applyMaterials() {
   for (const [id, m] of meshes) {
-    const s = S.get(id), sel = selected && id === selected.id;
-    m.visible = visibleFor(s) || sel;
+    const s = S.get(id), sel = !!selected && id === selected.id;
+    m.visible = !!(visibleFor(s) || sel);
     const mat = m.material;
     mat.emissive.set(sel ? 0x22d3ee : 0x000000); mat.emissiveIntensity = sel ? 0.55 : 0;
     const g = ghost && selected && !sel;
@@ -165,7 +165,7 @@ function centroidWorld(s) {
 function focusOn(s) {
   const c = centroidWorld(s);
   let dir = c.clone(); dir.y *= 0.5;
-  if (dir.length() < 0.02 || !CORTEX.has(s.group)) dir.set(s.side === 'L' ? -1 : 1, 0.25, 0.15);
+  if (dir.length() < 0.02 || !CORTEX.has(s.group)) dir.set(s.side === 'L' ? 1 : -1, 0.25, 0.15);
   dir.normalize();
   controls.target.copy(c);
   camera.position.copy(c).addScaledVector(dir, 0.3);
@@ -210,13 +210,13 @@ const ORIENT = { axial: ['A', 'P', 'R', 'L'], coronal: ['S', 'I', 'R', 'L'], sag
 const PLANE_NAME = { axial: 'Axial', coronal: 'Coronal', sagittal: 'Sagittal' };
 function dims(p) { return p === 'axial' ? [X, Z, Y] : p === 'coronal' ? [X, Y, Z] : [Z, Y, X]; }
 function vox(p, c, r, k) {
-  if (p === 'axial') return [X - 1 - c, k, Z - 1 - r];
-  if (p === 'coronal') return [X - 1 - c, Y - 1 - r, k];
+  if (p === 'axial') return [c, k, Z - 1 - r];   // radiology view: patient right (x = 0) on the viewer's left
+  if (p === 'coronal') return [c, Y - 1 - r, k];
   return [k, Y - 1 - r, Z - 1 - c];
 }
 function toCR(p, x, y, z) {
-  if (p === 'axial') return [X - 1 - x, Z - 1 - z, y];
-  if (p === 'coronal') return [X - 1 - x, Y - 1 - y, z];
+  if (p === 'axial') return [x, Z - 1 - z, y];
+  if (p === 'coronal') return [x, Y - 1 - y, z];
   return [Z - 1 - z, Y - 1 - y, x];
 }
 const at = (x, y, z) => VOL[x + X * (y + Y * z)];
