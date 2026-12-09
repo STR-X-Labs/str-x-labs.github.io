@@ -34,7 +34,11 @@
 .bb-groups .chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .bb-groups .chip[aria-pressed=false]{opacity:.45}
 .bb-groups .chip[aria-pressed=true]{background:rgba(5,11,31,.82);color:var(--white);border-color:#ffffff66}
-.bb-ar{margin:6px 0 0;width:100%;text-align:center;border-color:var(--cyan);color:var(--cyan)}
+.bb-ar{margin:0;flex:1 1 220px;text-align:center;background:transparent;border-color:var(--cyan);color:var(--cyan);min-height:52px}
+.bb-arrow{gap:8px;margin-top:10px}
+.bb-ios{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:4px 16px 4px 4px}
+.bb-ios img{width:44px;height:44px;object-fit:cover;display:block}
+.bb-primary{background:var(--cyan);color:var(--navy)}
 .bb-slicewrap{position:relative;background:#000;border:1px solid rgba(34,211,238,.25);margin-top:6px;padding:22px}
 #slicecv{display:block;width:100%;height:auto;max-height:64svh;object-fit:contain;image-rendering:pixelated;touch-action:manipulation;cursor:crosshair;margin:0 auto}
 .bb-or{position:absolute;font-size:11px;font-weight:600;color:var(--cyan);letter-spacing:.1em}
