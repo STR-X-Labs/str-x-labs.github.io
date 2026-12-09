@@ -58,7 +58,11 @@
     <button class="chip" data-view="medial">Midline</button>
    </div>
    <div class="bb-row bb-groups" id="groupchips" role="group" aria-label="Brain systems"></div>
-   <div class="bb-row"><button class="btn bb-ar" id="btn-ar">View in your room (AR)</button></div>
+   <div class="bb-row bb-arrow">
+    <a class="btn bb-ar bb-ios" id="btn-ios-ar" rel="ar" href="brain.usdz"><img src="brain-ar.png" alt="" width="44" height="44"><span>iPhone &amp; iPad AR</span></a>
+    <button class="btn bb-ar" id="btn-ar">Android &amp; other phones AR</button>
+   </div>
+   <p class="bb-note" id="ios-ar-note">On iPhone and iPad, the AR button opens Apple's built-in AR viewer (AR Quick Look) in Safari, with the brain at life size. On other devices it downloads the USDZ file, which opens in Apple's Reality Composer.</p>
   </div>
  </section>
 
@@ -115,11 +119,13 @@
   <ul class="bb-links">
    <li><a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener"><b>Open the reference on NIH 3D</b><span>3DPX-020960 · CC BY 4.0</span></a></li>
    <li><a href="brain.glb" download><b>Download this model (GLB)</b><span>glTF 2.0, 146 named parts, 3.7 MB · for AR, VR and 3D viewers</span></a></li>
+   <li><a href="brain.usdz" download><b>Download for Reality Composer (USDZ)</b><span>Apple AR format, 146 named parts, life size, 2.6 MB</span></a></li>
    <li><a href="brain.stl" download><b>Download for 3D printing (STL)</b><span>Outer brain surface, millimetres, 3.1 MB</span></a></li>
   </ul>
   <h3>AR and VR</h3>
   <ol class="steps">
-   <li><b>Phone AR</b><p>In the 3D tab, tap “View in your room (AR)”, then the AR button in the viewer. Works with Chrome on most Android phones and Safari on iPhone.</p></li>
+   <li><b>iPhone and iPad</b><p>In the 3D tab, tap “iPhone &amp; iPad AR” in Safari. Apple's AR Quick Look opens straight away; move the phone slowly until the brain lands on a table or the floor. Pinch to resize it, or tap “Download for Reality Composer (USDZ)” above to open the same model in Reality Composer.</p></li>
+   <li><b>Android phones</b><p>In the 3D tab, tap “Android &amp; other phones AR”, then the AR button in the viewer. Works with Chrome on most Android phones.</p></li>
    <li><b>Headsets and other viewers</b><p>The GLB uses glTF 2.0, the same format NIH 3D uses for its WebXR viewer, so it opens in headset browsers and glTF viewers. Each part keeps its name, so it can be checked against the NIH 3D reference part by part.</p></li>
   </ol>
  </section>

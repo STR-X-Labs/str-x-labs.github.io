@@ -5,6 +5,8 @@ Phone-first neuroanatomy study app for high school Brain Bee students: a labelle
 ## Files
 - `index.html`, `app.css`, `app.js`: the app (three.js from `../../vendor/`, addons in `vendor/jsm/`; model-viewer loads only for AR).
 - `brain.glb`: 146 parts (72 teaching structures per side plus one grey "unlabelled" part per side), glTF 2.0, metres, Y up, +Z anterior, +X = patient left.
+- `brain.usdz`: Apple AR Quick Look / Reality Composer version of `brain.glb` (life size, resting on y = 0). Rebuild with `python3 build/make_usdz.py` after `build_brain.py` (needs `usd-core`).
+- `brain-ar.png`: thumbnail inside the iPhone AR link (Safari needs an image as the link's first child).
 - `brain.stl`: outer brain surface for 3D printing, millimetres.
 - `labels.bin.gz` + `labels.json`: 0.8 mm label volume cut from the same model, used for the Slices tab.
 - `facts.json`: one short description per structure. Edit text here.

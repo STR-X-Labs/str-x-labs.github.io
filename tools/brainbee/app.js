@@ -191,7 +191,7 @@ $('btn-ar').addEventListener('click', async () => {
   try {
     await import('./vendor/model-viewer.min.js');
     const mv = document.createElement('model-viewer');
-    for (const [k, v] of Object.entries({ src: 'brain.glb', alt: 'Life-size 3D model of the human brain', ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-scale': 'fixed', 'camera-controls': '', 'touch-action': 'pan-y', 'shadow-intensity': '1', exposure: '1.1' })) mv.setAttribute(k, v);
+    for (const [k, v] of Object.entries({ src: 'brain.glb', 'ios-src': 'brain.usdz', alt: 'Life-size 3D model of the human brain', ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-scale': 'fixed', 'camera-controls': '', 'touch-action': 'pan-y', 'shadow-intensity': '1', exposure: '1.1' })) mv.setAttribute(k, v);
     $('ardlg-mv').appendChild(mv); mvLoaded = true;
     mv.addEventListener('load', () => {
       $('ardlg-note').textContent = mv.canActivateAR
@@ -200,6 +200,11 @@ $('btn-ar').addEventListener('click', async () => {
     });
   } catch (e) { $('ardlg-note').textContent = 'The AR viewer could not load. Try again on a phone with a recent browser.'; }
 });
+// iPhone/iPad: Safari opens rel="ar" links in AR Quick Look; elsewhere the link downloads the USDZ.
+if (document.createElement('a').relList.supports('ar')) {
+  $('ios-ar-note').textContent = "Opens Apple's AR Quick Look with a life-size brain. Move your phone slowly until the brain lands on a table or the floor; pinch to resize.";
+  $('btn-ios-ar').classList.add('bb-primary');
+}
 $('ardlg-close').addEventListener('click', () => { $('ardlg').hidden = true; $('btn-ar').focus(); });
 $('ardlg').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('ardlg-close').click(); });
 
