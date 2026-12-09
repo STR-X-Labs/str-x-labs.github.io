@@ -43,6 +43,7 @@ GROUPS = {
     "vent":      ("Ventricles",        "#22d3ee"),
     "wm":        ("White matter",      "#e9e4d8"),
     "olf":       ("Olfactory & basal forebrain", "#9bbf85"),
+    "unl":       ("Unlabelled", "#6b7280"),
 }
 
 # teaching id -> (display name, group, [source base names without Allen_ prefix and _L/_R suffix])
@@ -54,7 +55,7 @@ S = {
  "ifg_oper": ("Inferior frontal gyrus, opercular part", "frontal", ["inferior_frontal_gyrus_opercular_part", "frontal_operculum"]),
  "orbital": ("Orbital gyri", "frontal", ["medial_orbital_gyrus", "anterior_intermediate_orbital_gyrus", "posterior_intermediate_orbital_gyrus", "lateral_orbital_gyrus"]),
  "rectus": ("Gyrus rectus", "frontal", ["gyrus_rectus_straight_gyrus"]),
- "frontal_pole": ("Frontal pole", "frontal", ["frontal_pole", "frontomarginal_gyrus", "rostral_gyrus"]),
+ "frontal_pole": ("Frontal pole", "frontal", ["rostral_gyrus", "paracingulate_gyrus"]),  # the two meshes that actually sit at the front tip
  "paracentral": ("Paracentral lobule", "frontal", ["paracentral_lobule_rostral_part", "paracentral_lobule_caudal_part"]),
  "postcentral": ("Postcentral gyrus", "parietal", ["postcentral_gyrus"]),
  "spl": ("Superior parietal lobule", "parietal", ["supraparietal_lobule"]),
@@ -73,15 +74,15 @@ S = {
  "occ_lat": ("Lateral occipital gyri", "occipital", ["superior_occipital_gyrus", "inferior_occipital_gyrus"]),
  "occ_pole": ("Occipital pole", "occipital", ["occipital_pole"]),
  "insula": ("Insula", "insula", ["long_insular_gyri", "short_insular_gyri", "limen_insula", "frontal_agranular_insular_cortex_area_Fl", "temporal_agranular_insular_cortex_area_Tl"]),
- "acc": ("Anterior cingulate gyrus", "limbic", ["cingulate_gyrus_rostral_anterior_part", "paracingulate_gyrus", "subcallosal_gyrus_parolfactory_gyrus"]),
+ "acc": ("Anterior cingulate gyrus", "limbic", ["cingulate_gyrus_rostral_anterior_part", "subcallosal_gyrus_parolfactory_gyrus"]),
  "pcc": ("Posterior cingulate gyrus", "limbic", ["cingulate_gyrus_caudal_posterior_part", "ingulo_parahippocampal_isthmus"]),
- "parahippocampal": ("Parahippocampal gyrus", "limbic", ["anterior_parahippocampal_gyrus", "posterior_parahippocampal_gyrus", "gyrus_ambiens", "perirhinal_gyrus_rostral_part_of_FuGt"]),
+ "parahippocampal": ("Parahippocampal gyrus", "limbic", ["anterior_parahippocampal_gyrus", "posterior_parahippocampal_gyrus", "gyrus_ambiens"]),
  "hippocampus": ("Hippocampus", "limbic", ["head_of_hippocampus", "body_of_hippocampus", "tail_of_hippocampus"]),
  "amygdala": ("Amygdala", "limbic", ["amygdaloid_complex", "anterior_amygdaloid_area", "central_nuclear_group", "lateral_nucleus", "basolateral_nucleus_basal_nucleus", "basomedial_nucleus_accessory_basal_nucleus", "anterior_cortical_nucleus", "posterior_cortical_nucleus", "medial_nucleus", "amygdalohippocampal_area"]),
  "fornix": ("Fornix", "limbic", ["fornix", "mammillothalamic_tract"]),
  "septal": ("Septal nuclei", "limbic", ["septal_nuclei"]),
  "caudate": ("Caudate nucleus", "basal", ["head_of_caudate", "body_of_caudate", "tail_of_caudate"]),
- "putamen": ("Putamen", "basal", ["putamen", "posteroventral_putamen"]),
+ "putamen": ("Putamen", "basal", ["putamen"]),
  "pallidus": ("Globus pallidus", "basal", ["external_segment_of_globus_pallidus", "internal_segment_of_globus_pallidus"]),
  "accumbens": ("Nucleus accumbens", "basal", ["nucleus_accumbens"]),
  "claustrum": ("Claustrum", "basal", ["claustrum"]),
@@ -106,7 +107,7 @@ S = {
  "scp": ("Superior cerebellar peduncle", "cereb", ["superior_cerebellar_peduncle_brachium_conjunctivum"]),
  "mcp": ("Middle cerebellar peduncle", "cereb", ["middle_cerebellar_peduncle"]),
  "icp": ("Inferior cerebellar peduncle", "cereb", ["inferior_cerebellar_peduncle"]),
- "lat_vent": ("Lateral ventricle", "vent", ["anterior_horn_of_lateral_ventricle", "body_of_lateral_ventricle", "posterior_horn_of_lateral_ventricle", "inferior_horn_of_lateral_ventricle", "atrium_of_lateral_ventricle"]),
+ "lat_vent": ("Lateral ventricle", "vent", ["anterior_horn_of_lateral_ventricle", "body_of_lateral_ventricle", "posterior_horn_of_lateral_ventricle", "inferior_horn_of_lateral_ventricle"]),
  "third_vent": ("Third ventricle", "vent", ["third_ventricle"]),
  "aqueduct": ("Cerebral aqueduct", "vent", ["cerebral_aqueduct"]),
  "fourth_vent": ("Fourth ventricle", "vent", ["fourth_ventricle", "central_canal_of_medulla_oblongata"]),
@@ -119,6 +120,11 @@ S = {
  "olf_bulb": ("Olfactory bulb and tract", "olf", ["olfactory_bulb", "anterior_olfactory_nucleus", "olfactory_tract", "lateral_olfactory_gyrus"]),
  "piriform": ("Piriform (olfactory) cortex", "olf", ["piriform_region"]),
  "basal_forebrain": ("Basal forebrain", "olf", ["basal_forebrain", "bed_nucleus_of_stria_terminalis"]),
+ # Source meshes whose names do not match where they sit in the model (checked 2026-12-09):
+ # "frontal pole" and "frontomarginal gyrus" lie far behind the front of the brain, the "atrium of the lateral
+ # ventricle" lies at the front, "posteroventral putamen" lies high on the midline and "perirhinal gyrus" lies too
+ # far back. Left unnamed rather than guessed.
+ "unlabelled": ("Unlabelled region (source label under review)", "unl", ["frontal_pole", "frontomarginal_gyrus", "atrium_of_lateral_ventricle", "posteroventral_putamen", "perirhinal_gyrus_rostral_part_of_FuGt"]),
 }
 
 # voxel paint order: containers first, small/deep structures later, ventricles last
@@ -142,14 +148,17 @@ def main():
 
     used = set()
     parts = {}  # (tid, side) -> mesh
+    # The source's "_L" meshes sit at -x, but in the same HRA body frame the spleen and left kidney sit at +x
+    # (+y up, +z anterior), so -x is the patient's RIGHT. Sides are therefore taken from position, not the suffix.
+    SRC_SUFFIX = {"L": "R", "R": "L"}  # our side -> source suffix
     for tid, (_, _, bases) in S.items():
         for side in ("L", "R"):
             ms = []
             for b in bases:
-                key = f"Allen_{b}_{side}"
+                key = f"Allen_{b}_{SRC_SUFFIX[side]}"
                 if key in world:
                     ms.append(world[key]); used.add(key)
-            if tid == "optic" and side == "L" and "VH_M_optic_chiasm" in world:
+            if tid == "optic" and side == "R" and "VH_M_optic_chiasm" in world:
                 ms.append(world["VH_M_optic_chiasm"]); used.add("VH_M_optic_chiasm")
             if ms:
                 parts[(tid, side)] = trimesh.util.concatenate(ms)
@@ -251,7 +260,7 @@ def main():
     cerebral = np.zeros(256, bool)
     side_of = np.zeros(256, np.uint8)
     for (tid, side), i_ in sid.items():
-        cerebral[i_] = S[tid][1] not in ("stem", "cereb")
+        cerebral[i_] = S[tid][1] not in ("stem", "cereb", "unl")
         side_of[i_] = 0 if side == "L" else 1
     wm_ids = np.array([sid[("wm_fore", "L")], sid[("wm_fore", "R")]], np.uint8)
     fill = np.where((dist > 1.5) & cerebral[near], wm_ids[side_of[near]], near)
@@ -263,7 +272,7 @@ def main():
         "order": "x fastest, then y, then z (bytes = vol[z][y][x])",
         "spacing_m": PITCH,
         "origin_m": [float(x) for x in lo2],
-        "axes": "x = left(-)/right(+), y = inferior(-)/superior(+), z = posterior(-)/anterior(+) — see README check",
+        "axes": "x: patient right (-) to patient left (+); y: inferior (-) to superior (+); z: posterior (-) to anterior (+)",
         "structures": structs,
         "groups": {k: {"name": v[0], "colour": v[1]} for k, v in GROUPS.items()},
         "source": "HuBMAP Human Reference Atlas, Allen_M_Brain v1.2 (CC BY 4.0); Allen Human Reference Atlas - 3D (Ding et al., 2016)",

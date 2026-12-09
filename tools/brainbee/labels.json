@@ -11,7 +11,7 @@
   -0.0746479657649994,
   -0.08511975679397583
  ],
- "axes": "x = left(-)/right(+), y = inferior(-)/superior(+), z = posterior(-)/anterior(+) \u2014 see README check",
+ "axes": "x: patient right (-) to patient left (+); y: inferior (-) to superior (+); z: posterior (-) to anterior (+)",
  "structures": [
   {
    "id": 1,
@@ -1164,6 +1164,22 @@
    "name": "Basal forebrain",
    "group": "olf",
    "colour": "#9bbf85"
+  },
+  {
+   "id": 145,
+   "key": "unlabelled",
+   "side": "L",
+   "name": "Unlabelled region (source label under review)",
+   "group": "unl",
+   "colour": "#6b7280"
+  },
+  {
+   "id": 146,
+   "key": "unlabelled",
+   "side": "R",
+   "name": "Unlabelled region (source label under review)",
+   "group": "unl",
+   "colour": "#6b7280"
   }
  ],
  "groups": {
@@ -1218,6 +1234,10 @@
   "olf": {
    "name": "Olfactory & basal forebrain",
    "colour": "#9bbf85"
+  },
+  "unl": {
+   "name": "Unlabelled",
+   "colour": "#6b7280"
   }
  },
  "source": "HuBMAP Human Reference Atlas, Allen_M_Brain v1.2 (CC BY 4.0); Allen Human Reference Atlas - 3D (Ding et al., 2016)"
