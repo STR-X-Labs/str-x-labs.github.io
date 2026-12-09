@@ -5,6 +5,7 @@ Static website for STR-X Labs at Mayo Clinic Jacksonville, home of ASTRAL, the A
 ## What's here
 - `index.html`, `style.css`, `main.js`: the site shell (hero, mission, ASTRAL, global sites, leadership, fellowship, conference teaser, social) plus a mobile hamburger menu.
 - `conference/`: public Conference Platform page for CME/CPD collaborators, with a client-side synthetic demo (`conference/demo/`).
+- `tools/`: Open Anatomy Tools, a curated library of open-source anatomy software, web apps and datasets. Edit `tools/tools.json`, then run `python3 tools/build.py` to regenerate `tools/index.html` (the only build step in the repo, and only for this page).
 - `globe.js` + `vendor/` (d3-array, d3-geo, topojson-client, three.module.min.js) + `data/land-110m.json`: interactive globe and the conference-room demo (three.js r170).
 - `assets/`: approved photography.
 
