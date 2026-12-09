@@ -18,6 +18,7 @@ KIND = {
     "oss": ("Open source", "k-oss"),
     "data": ("Open data", "k-data"),
     "free": ("Free licence", "k-free"),
+    "strx": ("STR-X experiment", "k-strx"),
 }
 
 
@@ -26,7 +27,7 @@ def e(s):
 
 
 def link(href, label, cls):
-    ext = ' target="_blank" rel="noopener"'
+    ext = '' if not href.startswith("http") else ' target="_blank" rel="noopener"'
     return f'<a class="{cls}" href="{e(href)}"{ext}>{e(label)}</a>'
 
 
@@ -58,10 +59,12 @@ def card(t):
 
 
 def webapp_row(t):
-    return f"""   <li><a href="{e(t["app"])}" target="_blank" rel="noopener"><b>{e(t["name"])}</b><span>{e(t["what"])}</span><i>{e(t.get("appLabel", "Launch"))} &rarr;</i></a></li>"""
+    ext = ' target="_blank" rel="noopener"' if t["app"].startswith("http") else ""
+    return f"""   <li><a href="{e(t["app"])}"{ext}><b>{e(t["name"])}</b><span>{e(t["what"])}</span><i>{e(t.get("appLabel", "Launch"))} &rarr;</i></a></li>"""
 
 
 webapps = [t for t in tools if t.get("app")]
+featured = [t for t in tools if t.get("featured")]
 filters = "".join(
     f'<button type="button" class="chip" data-filter="{k}" aria-pressed="false">{e(v)}</button>'
     for k, v in cats.items()
@@ -108,6 +111,15 @@ page = f"""<!doctype html>
  <a class="scroll" href="#webapps">Scroll</a>
 </section>
 
+{"".join(f"""<section id="featured" class="band feature-band">
+ <div class="inner">
+  <p class="kicker">New from STR-X · v0.1</p>
+  <h2 class="feature-title">{e(t["name"])}</h2>
+  <p class="lead">{e(t["what"])}</p>
+  <a class="btn" href="{e(t["app"])}">Open the app</a>
+ </div>
+</section>
+""" for t in featured)}
 <section id="webapps" class="band">
  <div class="inner">
   <p class="kicker">No install</p>

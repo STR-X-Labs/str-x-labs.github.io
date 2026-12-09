@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mayo Clinic–MML–STR-X BrainBee WebApp experiment | STR-X Labs</title>
+<meta name="description" content="A free phone-friendly web app for high school students to review brain neuroanatomy in 3D, in slices and with Brain Bee-style quizzes. Built on the open Human Reference Atlas brain, the same model published on NIH 3D. Version 0.1, for education only.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#050b1f">
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+</head><body class="bb">
+<a class="skip" href="#app">Skip to the app</a>
+<header class="bb-top">
+ <a class="bb-back" href="../">&larr; Open Tools</a>
+ <a class="logo" href="../../index.html">STR<span>-X</span> LABS</a>
+</header>
+
+<main id="app" class="bb-main">
+ <div class="bb-title">
+  <p class="kicker">Brain Bee study app · v0.1 experiment</p>
+  <h1>Mayo Clinic–MML–STR-X BrainBee WebApp experiment</h1>
+  <p class="bb-lede">Explore a real-proportion human brain in 3D and in slices, then test yourself Brain Bee style. Works in your phone's browser, with no app to install.</p>
+ </div>
+
+ <nav class="bb-tabs" role="tablist" aria-label="App sections">
+  <button role="tab" id="tab-3d" aria-controls="view-3d" aria-selected="true">3D brain</button>
+  <button role="tab" id="tab-slices" aria-controls="view-slices" aria-selected="false" tabindex="-1">Slices</button>
+  <button role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" tabindex="-1">Quiz</button>
+  <button role="tab" id="tab-study" aria-controls="view-study" aria-selected="false" tabindex="-1">Study &amp; NIH 3D</button>
+ </nav>
+
+ <!-- 3D -->
+ <section id="view-3d" class="bb-view" role="tabpanel" aria-labelledby="tab-3d">
+  <div class="bb-stage" id="stage-3d">
+   <div class="bb-load" id="load3d"><span>Loading brain model…</span><i><b id="load3dbar"></b></i></div>
+   <p class="bb-hint" id="hint3d">Drag to turn · pinch to zoom · tap a part to name it</p>
+  </div>
+  <div class="bb-card" id="info3d" hidden>
+   <div class="bb-card-head"><span class="bb-dot" id="info3d-dot"></span><div><h2 id="info3d-name"></h2><p id="info3d-meta"></p></div><button class="bb-x" id="info3d-close" aria-label="Close">&times;</button></div>
+   <p id="info3d-fact"></p>
+   <div class="bb-row"><button class="chip" id="btn-isolate" aria-pressed="false">Isolate</button><button class="chip" id="btn-toslice">See in slices</button></div>
+  </div>
+  <div class="bb-controls">
+   <div class="bb-row" role="group" aria-label="Hemispheres">
+    <span class="bb-lab">Show</span>
+    <button class="chip" data-hemi="both" aria-pressed="true">Both sides</button>
+    <button class="chip" data-hemi="L" aria-pressed="false">Left only</button>
+    <button class="chip" data-hemi="R" aria-pressed="false">Right only</button>
+    <button class="chip" id="btn-deep" aria-pressed="false">Remove cortex</button>
+   </div>
+   <div class="bb-row" role="group" aria-label="Views">
+    <span class="bb-lab">View</span>
+    <button class="chip" data-view="lateral">Side</button>
+    <button class="chip" data-view="top">Top</button>
+    <button class="chip" data-view="front">Front</button>
+    <button class="chip" data-view="bottom">Bottom</button>
+    <button class="chip" data-view="medial">Midline</button>
+   </div>
+   <div class="bb-row bb-groups" id="groupchips" role="group" aria-label="Brain systems"></div>
+   <div class="bb-row"><button class="btn bb-ar" id="btn-ar">View in your room (AR)</button></div>
+  </div>
+ </section>
+
+ <!-- Slices -->
+ <section id="view-slices" class="bb-view" role="tabpanel" aria-labelledby="tab-slices" hidden>
+  <div class="bb-row" role="group" aria-label="Slice plane">
+   <button class="chip" data-plane="axial" aria-pressed="true">Axial</button>
+   <button class="chip" data-plane="coronal" aria-pressed="false">Coronal</button>
+   <button class="chip" data-plane="sagittal" aria-pressed="false">Sagittal</button>
+  </div>
+  <div class="bb-slicewrap" id="stage-slices">
+   <canvas id="slicecv" aria-label="Brain slice. Tap a region to name it." role="img"></canvas>
+   <span class="bb-or bb-or-t" id="or-t"></span><span class="bb-or bb-or-b" id="or-b"></span><span class="bb-or bb-or-l" id="or-l"></span><span class="bb-or bb-or-r" id="or-r"></span>
+  </div>
+  <label class="bb-slider"><span id="slicepos">Slice</span><input type="range" id="slicer" min="0" max="100" value="50"></label>
+  <div class="bb-card" id="info2d" hidden>
+   <div class="bb-card-head"><span class="bb-dot" id="info2d-dot"></span><div><h2 id="info2d-name"></h2><p id="info2d-meta"></p></div><button class="bb-x" id="info2d-close" aria-label="Close">&times;</button></div>
+   <p id="info2d-fact"></p>
+   <div class="bb-row"><button class="chip" id="btn-to3d">Show in 3D</button></div>
+  </div>
+  <p class="bb-note">Slices are cut from the same 3D atlas model, so every colour matches the 3D view. Images follow the radiology convention: the patient's right is on your left. These are atlas drawings, not MRI scans.</p>
+ </section>
+
+ <!-- Quiz -->
+ <section id="view-quiz" class="bb-view" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+  <div class="bb-quizhead">
+   <div class="bb-row" role="group" aria-label="Quiz type">
+    <button class="chip" data-qmode="3d" aria-pressed="true">Pinned 3D brain</button>
+    <button class="chip" data-qmode="slice" aria-pressed="false">Slice ID</button>
+   </div>
+   <p class="bb-score" id="qscore" aria-live="polite"></p>
+  </div>
+  <div class="bb-quizstage" id="stage-quiz"></div>
+  <p class="bb-q" id="qtext">Press start for 10 questions.</p>
+  <div class="bb-opts" id="qopts"></div>
+  <p class="bb-qfb" id="qfb" aria-live="polite"></p>
+  <div class="bb-row"><button class="btn" id="qgo">Start quiz</button></div>
+ </section>
+
+ <!-- Study -->
+ <section id="view-study" class="bb-view bb-study" role="tabpanel" aria-labelledby="tab-study" hidden>
+  <h2>Get ready for Brain Bee</h2>
+  <p>Brain Bee is a neuroscience competition for teens, with local, national and international rounds. Championship rounds usually include identifying parts of real human brains, brain histology, MRI identification and diagnosing patients. This app helps with the first and third: naming structures in 3D and on slices.</p>
+  <ul class="bb-links">
+   <li><a href="https://www.instagram.com/jaxbrainbee" target="_blank" rel="noopener"><b>Jacksonville Brain Bee</b><span>Instagram · local news and dates</span></a></li>
+   <li><a href="https://www.youtube.com/@MayoClinicBrainBee" target="_blank" rel="noopener"><b>Mayo Clinic Brain Bee</b><span>YouTube · study videos</span></a></li>
+   <li><a href="https://usbrainbee.com/the-championship/" target="_blank" rel="noopener"><b>USA Brain Bee Championship</b><span>The national competition</span></a></li>
+   <li><a href="https://www.thebrainbee.org" target="_blank" rel="noopener"><b>International Brain Bee</b><span>The world championship</span></a></li>
+   <li><a href="https://www.brainfacts.org/the-brain-facts-book" target="_blank" rel="noopener"><b>Brain Facts (Society for Neuroscience)</b><span>Free book used to prepare for many Brain Bees</span></a></li>
+  </ul>
+
+  <h2>Ground truth: NIH 3D</h2>
+  <p>The 3D brain here is the <b>Human Reference Atlas brain</b> (141 structures per side, built from the Allen Human Reference Atlas – 3D, Ding et al., 2016). The same model is published on NIH 3D as <a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener">3DPX-020960 “Brain, Male”</a>. For teaching, we merged it into 72 named structures per side and made it lighter for phones. Measurements are kept in real metres, so AR shows it life size (about 17 cm front to back).</p>
+  <ul class="bb-links">
+   <li><a href="https://3d.nih.gov/entries/3DPX-020960" target="_blank" rel="noopener"><b>Open the reference on NIH 3D</b><span>3DPX-020960 · CC BY 4.0</span></a></li>
+   <li><a href="brain.glb" download><b>Download this model (GLB)</b><span>glTF 2.0, 144 labelled parts, 3.7 MB · for AR, VR and 3D viewers</span></a></li>
+   <li><a href="brain.stl" download><b>Download for 3D printing (STL)</b><span>Outer brain surface, millimetres, 3.1 MB</span></a></li>
+  </ul>
+  <h3>AR and VR</h3>
+  <ol class="steps">
+   <li><b>Phone AR</b><p>In the 3D tab, tap “View in your room (AR)”, then the AR button in the viewer. Works with Chrome on most Android phones and Safari on iPhone.</p></li>
+   <li><b>Headsets and other viewers</b><p>The GLB uses glTF 2.0, the same format NIH 3D uses for its WebXR viewer, so it opens in headset browsers and glTF viewers. Each part keeps its name, so it can be checked against the NIH 3D reference part by part.</p></li>
+  </ol>
+ </section>
+</main>
+
+<footer class="bb-credits">
+ <p class="kicker">Credits</p>
+ <p class="bb-names">Melissa Wren, PhD, Mayo Clinic MML · Dr Giselle Coelho · Cice Chen · W. D. Freeman</p>
+ <p>Created purely for education, to help scale neuroscience and neuroanatomy education for high school students. <b>Version 0.1</b> (experiment).</p>
+ <p class="bb-small">3D model: Human Reference Atlas, HuBMAP CCF 3D Reference Object Library (<a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" target="_blank" rel="noopener">source</a>), from the Allen Human Reference Atlas – 3D (Ding et al., 2016), licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; merged and simplified for this app. Software: three.js (MIT), model-viewer (Apache-2.0). Not medical advice, and not an official resource of Mayo Clinic, USA Brain Bee or the International Brain Bee. This page collects no personal data; your best quiz score is saved only on your device.</p>
+ <p class="bb-small"><a href="../">Open Anatomy Tools</a> · <a href="../../index.html">STR-X Labs</a></p>
+</footer>
+
+<div class="bb-ar-dlg" id="ardlg" hidden role="dialog" aria-modal="true" aria-labelledby="ardlg-h">
+ <div class="bb-ar-box">
+  <div class="bb-card-head"><h2 id="ardlg-h">Life-size brain in AR</h2><button class="bb-x" id="ardlg-close" aria-label="Close">&times;</button></div>
+  <div id="ardlg-mv" class="bb-mv"></div>
+  <p class="bb-note" id="ardlg-note">Loading the AR viewer…</p>
+ </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body></html>

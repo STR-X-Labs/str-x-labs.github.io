@@ -167,3 +167,7 @@ footer{display:flex;justify-content:space-between;padding:32px 5vw;font-size:11p
 .tl-app{background:var(--cyan);color:var(--navy);border-color:var(--cyan)}.tl-app:hover{background:transparent;color:var(--cyan)}
 .tempty{color:var(--mute);padding:24px 0}
 @media(max-width:700px){.tools-grid,.applist{grid-template-columns:1fr}.tool{padding:18px}}
+.k-strx{color:var(--navy);background:var(--cyan);border-color:var(--cyan)}
+.feature-band{background:radial-gradient(ellipse at 20% 0%,rgba(34,211,238,.16),transparent 60%),var(--navy);border-bottom:1px solid rgba(34,211,238,.3)}
+.feature-band .inner{padding:72px 0}
+.feature-title{font-size:clamp(24px,4vw,44px);line-height:1.15;letter-spacing:.04em;text-transform:none;max-width:24ch}
