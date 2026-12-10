@@ -7,7 +7,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 {
 const $ = (id) => document.getElementById(id);
 const CORTEX = new Set(['frontal', 'parietal', 'temporal', 'occipital', 'insula']);
-const DEEP_KEYS = new Set(['nigra', 'red', 'mb_teg', 'cb_nuclei', 'inf_coll', 'tectum', 'stn', 'zona_incerta', 'claustrum', 'olive']);
 const QUIZ_SKIP = new Set(['unlabelled', 'wm_fore', 'wm_hind', 'zona_incerta', 'piriform', 'septal', 'basal_forebrain']);
 
 let H, FACTS, VOL, X = 0, Y = 0, Z = 0;
@@ -74,8 +73,14 @@ function fit() {
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); dirty = true;
   }
 }
+const HILITE = new THREE.Color(0xeafcff);
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function loop() {
   fit();
+  if (selected && !calm) {  // pulse the selected part so it is easy to spot
+    const m = meshes.get(selected.id);
+    if (m) { m.material.emissiveIntensity = 0.35 + 0.65 * Math.sin(performance.now() / 260) ** 2; dirty = true; }
+  }
   if (dirty) { renderer.render(scene, camera); dirty = false; }
   requestAnimationFrame(loop);
 }
@@ -104,7 +109,8 @@ function applyMaterials() {
     const s = S.get(id), sel = !!selected && id === selected.id;
     m.visible = !!(visibleFor(s) || sel);
     const mat = m.material;
-    mat.emissive.set(sel ? 0x22d3ee : 0x000000); mat.emissiveIntensity = sel ? 0.55 : 0;
+    mat.color.copy(sel ? HILITE : s.col);
+    mat.emissive.set(sel ? 0x22d3ee : 0x000000); mat.emissiveIntensity = sel ? 0.7 : 0;
     const g = ghost && selected && !sel;
     mat.transparent = g; mat.opacity = g ? 0.1 : 1; mat.depthWrite = !g;
   }
@@ -170,6 +176,50 @@ function focusOn(s) {
   controls.target.copy(c);
   camera.position.copy(c).addScaledVector(dir, 0.3);
   camera.up.set(0, 1, 0); controls.update(); dirty = true;
+}
+const ID_RT = new THREE.WebGLRenderTarget(96, 96);
+const ID_ON = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
+const ID_OFF = new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide });
+const idPix = new Uint8Array(96 * 96 * 4);
+function countPixels(target, alone) {
+  const saved = [];
+  for (const m of meshes.values()) {
+    saved.push([m, m.material, m.visible]);
+    if (m === target) { m.material = ID_ON; m.visible = true; } else { m.material = ID_OFF; if (alone) m.visible = false; }
+  }
+  const cc = renderer.getClearColor(new THREE.Color()), ca = renderer.getClearAlpha();
+  renderer.setClearColor(0x000000, 1); renderer.setRenderTarget(ID_RT); renderer.clear(); renderer.render(scene, camera);
+  renderer.readRenderTargetPixels(ID_RT, 0, 0, 96, 96, idPix); renderer.setRenderTarget(null); renderer.setClearColor(cc, ca);
+  for (const [m, mat, v] of saved) { m.material = mat; m.visible = v; }
+  let n = 0; for (let i = 0; i < idPix.length; i += 4) if (idPix[i] > 128) n++;
+  return n;
+}
+const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0.2], [0, -1, 0.2], [0, 0, 1], [0, 0, -1],
+  [1, 1, 1], [1, 1, -1], [1, -1, 1], [1, -1, -1], [-1, 1, 1], [-1, 1, -1], [-1, -1, 1], [-1, -1, -1]].map((v) => new THREE.Vector3(...v).normalize());
+// Try the whole brain first, then the part's own hemisphere alone (a midline view, like a Brain Bee half-brain).
+// If neither shows at least 55% of the part, make everything else see-through.
+function showBest(s) {
+  const m = meshes.get(s.id), c = centroidWorld(s);
+  let best = null;
+  for (const h of ['both', s.side]) {
+    hemi = h; applyMaterials();
+    for (const d of DIRS) {
+      camera.position.copy(c).addScaledVector(d, 0.3); camera.up.set(0, 1, 0); camera.lookAt(c); camera.updateMatrixWorld();
+      const vis = countPixels(m, false); if (vis < 12) continue;
+      const f = vis / countPixels(m, true);
+      if (f >= 0.55 && (!best || vis > best.vis)) best = { h, d, vis };
+    }
+    if (best) break;
+  }
+  const see = !best;
+  if (see) best = { h: 'both', d: new THREE.Vector3(s.side === 'L' ? 1 : -1, 0.25, 0.15).normalize() };
+  setHemi(best.h);
+  // move closer for small parts (olive, nuclei) so they are not lost in the frame
+  if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+  const dist = Math.min(0.3, Math.max(0.17, 0.12 + m.geometry.boundingSphere.radius * 3));
+  controls.target.copy(c); camera.position.copy(c).addScaledVector(best.d, dist); camera.up.set(0, 1, 0); controls.update();
+  dirty = true;
+  return see;
 }
 function makeVisible(s) {
   if (!groupOn[s.group]) { groupOn[s.group] = true; syncGroupChips(); }
@@ -274,7 +324,7 @@ function showInSlices(s, p = 'coronal') {
   sliceIdx[p] = k; marker = { plane: p, k, c, r }; setPlane(p);
 }
 $('btn-toslice').addEventListener('click', () => { if (selected) { showInSlices(selected); showTab('slices'); } });
-$('btn-to3d').addEventListener('click', () => { if (selected) { const s = selected; showTab('3d'); makeVisible(s); select(s, { focus: true, isolate: !CORTEX.has(s.group) }); } });
+$('btn-to3d').addEventListener('click', () => { if (selected) { const s = selected; showTab('3d'); makeVisible(s); selected = s; ghost = false; const see = showBest(s); select(s, { isolate: see }); } });
 
 // ---------- moving the 3D canvas and slice view into the quiz stage
 const sliceHome = $('stage-slices').previousElementSibling;
@@ -312,11 +362,14 @@ function nextQ() {
   const opts = shuffle([...names]);
   if (qmode === '3d') {
     for (const g of Object.keys(groupOn)) groupOn[g] = !g.startsWith('wm');
-    syncGroupChips(); deep = false; $('btn-deep').setAttribute('aria-pressed', false); setHemi('both');
-    const inner = !CORTEX.has(s.group) || DEEP_KEYS.has(s.key);
-    select(s, { focus: true, isolate: inner && s.group !== 'cereb' && s.group !== 'stem' });
-    $('qtext').textContent = 'Name the structure glowing blue.';
+    syncGroupChips(); deep = false; $('btn-deep').setAttribute('aria-pressed', false);
+    selected = s; ghost = false;
+    const see = showBest(s);
+    select(s, { isolate: see });
+    $('q-xray').hidden = false; $('q-xray').setAttribute('aria-pressed', see);
+    $('qtext').textContent = see ? 'Name the flashing structure. It is deep inside, so the rest of the brain is see-through.' : 'Name the flashing structure. Drag to turn the brain if you need a better look.';
   } else {
+    $('q-xray').hidden = true;
     const p = ['axial', 'coronal', 'sagittal'][(Math.random() * 3) | 0];
     selected = s; showInSlices(s, p); applyMaterials();
     $('qtext').textContent = `Name the highlighted structure on this ${p} slice.`;
@@ -338,7 +391,9 @@ function answer(btn, name) {
   $('qgo').hidden = false; $('qgo').textContent = quiz.n >= quiz.total ? 'See score' : 'Next question';
   scoreLine();
 }
+$('q-xray').addEventListener('click', () => { if (!selected) return; ghost = !ghost; $('q-xray').setAttribute('aria-pressed', ghost); applyMaterials(); });
 function endQuiz(silent) {
+  $('q-xray').hidden = true;
   quiz.done = true; quizLock = false; quiz.answered = false;
   if (!silent) { saveBest(quiz.score); $('qtext').textContent = `You scored ${quiz.score} out of ${quiz.total}.`; $('qfb').textContent = quiz.score >= 8 ? 'Brain Bee ready on this round. Try the other quiz type next.' : 'Review the ones you missed in the 3D and Slices tabs, then try again.'; }
   else { $('qtext').textContent = 'Press start for 10 questions.'; $('qfb').textContent = ''; }
@@ -382,6 +437,7 @@ async function init() {
   scene.add(gltf.scene);
   $('load3d').remove();
   applyMaterials(); setView('lateral'); loop();
+  if (location.search.includes('debug')) window.__bb = { S, meshes, showBest, countPixels, select, centroidWorld };
 
   // slices: load volume, find a point inside each structure
   [X, Y, Z] = H.shape_xyz;
